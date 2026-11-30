@@ -1,0 +1,320 @@
+{
+  "talks": [
+    {
+      "title": "Beyond One-Size-Fits-All: Neural Networks for DP Tabular Data Synthesis",
+      "venue": "ACM CCS 2026",
+      "where": "The Hague",
+      "speaker": "Tianhao Wang",
+      "slides": "talks/ccs26-margnet/",
+      "pdf": "talks/ccs26-margnet/slides.pdf"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tabular",
+      "title": "Tabular data",
+      "papers": [
+        {
+          "title": "Beyond One-Size-Fits-All: Neural Networks for Differentially Private Tabular Data Synthesis",
+          "short": "MargNet",
+          "venue": "ACM CCS 2026",
+          "authors": "Kai Chen, Chen Gong, Tianhao Wang",
+          "summary": "Keeps the select-measure loop over noisy marginals used by AIM and replaces the graphical model with a neural generator trained to match the selected marginals. Helps most on densely correlated tables.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2511.13893"
+            ],
+            [
+              "DOI",
+              "https://doi.org/10.1145/3830454.3846700"
+            ],
+            [
+              "Code",
+              "https://github.com/KaiChen9909/margnet"
+            ],
+            [
+              "Slides",
+              "talks/ccs26-margnet/"
+            ]
+          ]
+        },
+        {
+          "title": "Benchmarking Differentially Private Tabular Data Synthesis [Experiments & Analysis]",
+          "venue": "SIGMOD 2026",
+          "authors": "Kai Chen, Xiaochen Li, Chen Gong, Ryan McKenna, Tianhao Wang",
+          "summary": "A unified framework that splits synthesis into preprocessing, marginal selection, and synthesis modules and compares each separately. How numerical attributes are discretized changes results a lot.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2504.14061"
+            ],
+            [
+              "Code",
+              "https://github.com/KaiChen9909/tab_bench"
+            ]
+          ]
+        },
+        {
+          "title": "HeteroFedSyn: Differentially Private Tabular Data Synthesis for Heterogeneous Federated Settings",
+          "venue": "SIGMOD 2026",
+          "authors": "Xiaochen Li, Xizixiang Wei, Fengyu Gao, Tianhao Wang, Cong Shen, Jing Yang",
+          "summary": "Marginal-based synthesis when rows are split across clients with different data distributions (horizontal federated setting).",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2603.08832"
+            ],
+            [
+              "Code",
+              "https://github.com/XiaochenLi-w/Federated-Tabular-Data-Synthesis-Framework"
+            ]
+          ]
+        },
+        {
+          "title": "Distributed Synthesis of Differentially Private Tabular Datasets",
+          "venue": "USENIX Security 2026",
+          "authors": "Yucheng Fu, Tianyao Gu, Elaine Shi, Tianhao Wang",
+          "summary": "A distributed version of AIM built on secure multi-party computation, for tables whose attributes are held by different parties.",
+          "links": [
+            [
+              "Paper",
+              "https://www.usenix.org/conference/usenixsecurity26/presentation/fu"
+            ],
+            [
+              "Artifact",
+              "https://doi.org/10.5281/zenodo.18218427"
+            ]
+          ]
+        },
+        {
+          "title": "PrivSyn: Differentially Private Data Synthesis",
+          "venue": "USENIX Security 2021",
+          "authors": "Zhikun Zhang, Tianhao Wang, Ninghui Li, Jean Honorio, Michael Backes, Shibo He, Jiming Chen, Yang Zhang",
+          "summary": "Selects low-order marginals with a dependency score and synthesizes records that match them. A simple and strong marginal-based baseline.",
+          "links": [
+            [
+              "Paper",
+              "https://www.usenix.org/conference/usenixsecurity21/presentation/zhang-zhikun"
+            ],
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2012.15128"
+            ],
+            [
+              "Code",
+              "https://github.com/KaiChen9909/tab_bench/tree/master/method/privsyn"
+            ]
+          ]
+        },
+        {
+          "title": "DPSyn: Experiences in the NIST Differential Privacy Data Synthesis Challenges",
+          "venue": "Journal of Privacy and Confidentiality 2021",
+          "authors": "Ninghui Li, Zhikun Zhang, Tianhao Wang",
+          "summary": "Lessons from the NIST DP synthetic data challenges, where DPSyn placed 2nd in all three phases of the 2019 challenge.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2106.12949"
+            ],
+            [
+              "Code",
+              "https://github.com/usnistgov/PrivacyEngCollabSpace/tree/master/tools/de-identification/Differential-Privacy-Synthetic-Data-Challenge-Algorithms/DPSyn"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "title": "Images",
+      "papers": [
+        {
+          "title": "DP-SAPF: Saliency-Aware Parameter Fine-tuning of Public Models for Differentially Private Image Synthesis",
+          "venue": "USENIX Security 2026",
+          "authors": "Chen Gong, Kecen Li, Zinan Lin, Tianhao Wang",
+          "summary": "Uses noisy gradients on the sensitive images to pick which parameters of a public model to fine-tune with LoRA under DP, instead of covering every attention layer.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2605.30312"
+            ],
+            [
+              "Code",
+              "https://github.com/2019ChenGong/DP-SAPF"
+            ]
+          ]
+        },
+        {
+          "title": "From Easy to Hard++: Promoting Differentially Private Image Synthesis Through Spatial-Frequency Curriculum",
+          "venue": "USENIX Security 2026",
+          "authors": "Chen Gong, Kecen Li, Zinan Lin, Tianhao Wang",
+          "summary": "Adds frequency features as a second training shortcut between central images and full images, for a finer curriculum during DP training.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2601.06368"
+            ],
+            [
+              "Code",
+              "https://github.com/2019ChenGong/Feta-Pro"
+            ]
+          ]
+        },
+        {
+          "title": "DPImageBench: A Unified Benchmark for Differentially Private Image Synthesis",
+          "venue": "ACM CCS 2025",
+          "authors": "Chen Gong, Kecen Li, Zinan Lin, Tianhao Wang",
+          "summary": "Benchmarks eleven DP image synthesis methods on nine datasets with one interface, and fixes a common evaluation practice that violates DP.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2503.14681"
+            ],
+            [
+              "Code",
+              "https://github.com/2019ChenGong/DPImageBench"
+            ]
+          ]
+        },
+        {
+          "title": "From Easy to Hard: Building a Shortcut for Differentially Private Image Synthesis",
+          "venue": "IEEE S&P 2025",
+          "authors": "Kecen Li, Chen Gong, Xiaochen Li, Yuzhong Zhao, Xinwen Hou, Tianhao Wang",
+          "summary": "Starts DP training of diffusion models on cheap 'central images' (aggregates of random samples) before moving to the full images.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2504.01395"
+            ],
+            [
+              "Code",
+              "https://github.com/2019ChenGong/DPImageBench"
+            ]
+          ]
+        },
+        {
+          "title": "PrivImage: Differentially Private Synthetic Image Generation using Diffusion Models with Semantic-Aware Pretraining",
+          "venue": "USENIX Security 2024",
+          "authors": "Kecen Li, Chen Gong, Zhixiang Li, Yuzhong Zhao, Xinwen Hou, Tianhao Wang",
+          "summary": "Selects public pre-training data that matches the semantics of the sensitive images, then fine-tunes a small diffusion model with DP-SGD.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2311.12850"
+            ],
+            [
+              "Code",
+              "https://github.com/SunnierLee/DP-ImaGen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text-code",
+      "title": "Text and code",
+      "papers": [
+        {
+          "title": "PrivCode: When Code Generation Meets Differential Privacy",
+          "venue": "NDSS 2026",
+          "authors": "Zheng Liu, Chen Gong, Terry Yue Zhuo, Kecen Li, Weichen Yu, Matt Fredrikson, Tianhao Wang",
+          "summary": "Generates DP synthetic code with a syntax-aware model trained by DP-SGD, then fine-tunes a larger LLM on that synthetic code to recover utility.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2512.05459"
+            ],
+            [
+              "Code",
+              "https://github.com/Liuzzyg/PrivCode"
+            ]
+          ]
+        },
+        {
+          "title": "Data-adaptive Differentially Private Prompt Synthesis for In-Context Learning",
+          "short": "AdaDPSyn",
+          "venue": "ICLR 2025",
+          "authors": "Fengyu Gao, Ruida Zhou, Tianhao Wang, Cong Shen, Jing Yang",
+          "summary": "AdaDPSyn generates synthetic in-context examples from private data and adapts the noise level to the data, keeping ICL accuracy high.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2410.12085"
+            ],
+            [
+              "Code",
+              "https://github.com/gfengyu/AdaDPSyn"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "title": "Trajectories, time series, and traces",
+      "papers": [
+        {
+          "title": "PrivORL: Differentially Private Synthetic Dataset for Offline Reinforcement Learning",
+          "venue": "NDSS 2026",
+          "authors": "Chen Gong, Zheng Liu, Kecen Li, Tianhao Wang",
+          "summary": "Synthesizes offline RL transitions and trajectories with diffusion models pre-trained on public data and fine-tuned with DP-SGD.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2512.07342"
+            ],
+            [
+              "Code",
+              "https://github.com/2019ChenGong/PrivORL"
+            ]
+          ]
+        },
+        {
+          "title": "NetDPSyn: Synthesizing Network Traces under Differential Privacy",
+          "venue": "IMC 2024",
+          "authors": "Danyu Sun, Joann Qiongna Chen, Chen Gong, Tianhao Wang, Zhou Li",
+          "summary": "Synthesizes network flow and packet traces with DP built into the synthesis itself, rather than added to generative-model training.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2409.05249"
+            ],
+            [
+              "Code",
+              "https://github.com/privacy-enhancing-technologies/NetDPSyn"
+            ]
+          ]
+        },
+        {
+          "title": "GlucoSynth: Generating Differentially-Private Synthetic Glucose Traces",
+          "venue": "NeurIPS 2023",
+          "authors": "Josephine Lamp, Mark Derdzinski, Christopher Hannemann, Joost van der Linden, Lu Feng, Tianhao Wang, David Evans",
+          "summary": "A DP GAN for glucose time series that preserves relationships among glucose events (motifs) as well as temporal dynamics.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2303.01621"
+            ]
+          ]
+        },
+        {
+          "title": "PrivTrace: Differentially Private Trajectory Synthesis by Adaptive Markov Model",
+          "venue": "USENIX Security 2023",
+          "authors": "Haiming Wang, Zhikun Zhang, Tianhao Wang, Shibo He, Michael Backes, Jiming Chen, Yang Zhang",
+          "summary": "Synthesizes location trajectories by choosing between first- and second-order Markov models adaptively under DP.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2210.00581"
+            ],
+            [
+              "Code",
+              "https://github.com/DpTrace/PrivTrace"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

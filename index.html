@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DP Tabular Synthesis</title>
-<meta name="description" content="Research on differentially private tabular data synthesis: papers, code, and talks, with links to the DPSynth library.">
+<title>DP Data Synthesis</title>
+<meta name="description" content="Research on differentially private synthetic data across tables, images, text, code, trajectories, time series, and network traces: papers, code, and talks.">
 <style>
 :root {
   --bg: #fbfbf9; --fg: #1d2433; --muted: #5b6475; --line: #e3e5ea;
@@ -28,10 +28,12 @@ body {
 main { max-width: 860px; margin: 0 auto; padding: 48px 16px 64px; }
 h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; }
 h2 { font-size: 1.2rem; margin: 48px 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h2 .count { color: var(--muted); font-weight: 400; font-size: .9rem; }
 p { margin: 0 0 12px; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .lead { color: var(--muted); font-size: 1.05rem; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 20px 0 0; font-size: .95rem; }
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: 8px;
   padding: 16px 20px; margin-bottom: 14px;
@@ -53,14 +55,15 @@ footer { margin-top: 56px; color: var(--muted); font-size: .85rem; }
 <body>
 <main>
 
-<h1>Differentially Private Tabular Data Synthesis</h1>
-<p class="lead">Papers, code, and talks on generating synthetic tables with differential privacy,
-from Tianhao Wang's group at the University of Virginia and collaborators.</p>
-<p>Several of these methods are being contributed to
+<h1>Differentially Private Data Synthesis</h1>
+<p class="lead">Papers, code, and talks on generating synthetic data with differential privacy,
+from the UVA DP Lab (Tianhao Wang's group) and collaborators.</p>
+<p>Several of the tabular methods are being contributed to
 <a href="https://github.com/google-parfait/dpsynth">DPSynth</a>, an open-source library for
 DP synthetic data.</p>
+<nav><a href="#talks">Talks</a> <a href="#tabular">Tabular data</a> <a href="#image">Images</a> <a href="#text-code">Text and code</a> <a href="#sequences">Trajectories, time series, and traces</a></nav>
 
-<h2>Talks</h2>
+<h2 id="talks">Talks</h2>
 <div class="card talk">
   <div class="body">
     <h3>Beyond One-Size-Fits-All: Neural Networks for DP Tabular Data Synthesis</h3>
@@ -71,15 +74,11 @@ DP synthetic data.</p>
     <a class="btn" href="talks/ccs26-margnet/slides.pdf">PDF</a>
   </div>
 </div>
-
-<h2>Papers</h2>
-
+<h2 id="tabular">Tabular data <span class="count">(6)</span></h2>
 <div class="card">
   <h3>Beyond One-Size-Fits-All: Neural Networks for Differentially Private Tabular Data Synthesis</h3>
   <div class="meta"><span class="venue">ACM CCS 2026</span> · Kai Chen, Chen Gong, Tianhao Wang</div>
-  <p>MargNet keeps the select-measure loop over noisy marginals used by AIM and replaces the
-  graphical model with a neural generator trained to match the selected marginals. It helps most
-  on densely correlated tables.</p>
+  <p>Keeps the select-measure loop over noisy marginals used by AIM and replaces the graphical model with a neural generator trained to match the selected marginals. Helps most on densely correlated tables.</p>
   <div class="links">
     <a href="https://arxiv.org/abs/2511.13893">arXiv</a>
     <a href="https://doi.org/10.1145/3830454.3846700">DOI</a>
@@ -87,54 +86,155 @@ DP synthetic data.</p>
     <a href="talks/ccs26-margnet/">Slides</a>
   </div>
 </div>
-
 <div class="card">
   <h3>Benchmarking Differentially Private Tabular Data Synthesis [Experiments &amp; Analysis]</h3>
   <div class="meta"><span class="venue">SIGMOD 2026</span> · Kai Chen, Xiaochen Li, Chen Gong, Ryan McKenna, Tianhao Wang</div>
-  <p>A unified framework that splits synthesis into preprocessing, marginal selection, and
-  synthesis modules and compares each one separately. Preprocessing, in particular how numerical
-  attributes are discretized, changes results a lot.</p>
+  <p>A unified framework that splits synthesis into preprocessing, marginal selection, and synthesis modules and compares each separately. How numerical attributes are discretized changes results a lot.</p>
   <div class="links">
     <a href="https://arxiv.org/abs/2504.14061">arXiv</a>
     <a href="https://github.com/KaiChen9909/tab_bench">Code</a>
   </div>
 </div>
-
+<div class="card">
+  <h3>HeteroFedSyn: Differentially Private Tabular Data Synthesis for Heterogeneous Federated Settings</h3>
+  <div class="meta"><span class="venue">SIGMOD 2026</span> · Xiaochen Li, Xizixiang Wei, Fengyu Gao, Tianhao Wang, Cong Shen, Jing Yang</div>
+  <p>Marginal-based synthesis when rows are split across clients with different data distributions (horizontal federated setting).</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2603.08832">arXiv</a>
+    <a href="https://github.com/XiaochenLi-w/Federated-Tabular-Data-Synthesis-Framework">Code</a>
+  </div>
+</div>
+<div class="card">
+  <h3>Distributed Synthesis of Differentially Private Tabular Datasets</h3>
+  <div class="meta"><span class="venue">USENIX Security 2026</span> · Yucheng Fu, Tianyao Gu, Elaine Shi, Tianhao Wang</div>
+  <p>A distributed version of AIM built on secure multi-party computation, for tables whose attributes are held by different parties.</p>
+  <div class="links">
+    <a href="https://www.usenix.org/conference/usenixsecurity26/presentation/fu">Paper</a>
+    <a href="https://doi.org/10.5281/zenodo.18218427">Artifact</a>
+  </div>
+</div>
 <div class="card">
   <h3>PrivSyn: Differentially Private Data Synthesis</h3>
   <div class="meta"><span class="venue">USENIX Security 2021</span> · Zhikun Zhang, Tianhao Wang, Ninghui Li, Jean Honorio, Michael Backes, Shibo He, Jiming Chen, Yang Zhang</div>
-  <p>Selects low-order marginals with a dependency score and synthesizes records that match them.
-  A simple and strong marginal-based baseline.</p>
+  <p>Selects low-order marginals with a dependency score and synthesizes records that match them. A simple and strong marginal-based baseline.</p>
   <div class="links">
     <a href="https://www.usenix.org/conference/usenixsecurity21/presentation/zhang-zhikun">Paper</a>
     <a href="https://arxiv.org/abs/2012.15128">arXiv</a>
     <a href="https://github.com/KaiChen9909/tab_bench/tree/master/method/privsyn">Code</a>
   </div>
 </div>
-
 <div class="card">
-  <h3>HeteroFedSyn: Differentially Private Tabular Data Synthesis for Heterogeneous Federated Settings</h3>
-  <div class="meta"><span class="venue">SIGMOD 2026</span> · Xiaochen Li, Xizixiang Wei, Fengyu Gao, Tianhao Wang, Cong Shen, Jing Yang</div>
-  <p>Marginal-based synthesis when rows are split across clients with different data
-  distributions (horizontal federated setting).</p>
+  <h3>DPSyn: Experiences in the NIST Differential Privacy Data Synthesis Challenges</h3>
+  <div class="meta"><span class="venue">Journal of Privacy and Confidentiality 2021</span> · Ninghui Li, Zhikun Zhang, Tianhao Wang</div>
+  <p>Lessons from the NIST DP synthetic data challenges, where DPSyn placed 2nd in all three phases of the 2019 challenge.</p>
   <div class="links">
-    <a href="https://arxiv.org/abs/2603.08832">arXiv</a>
-    <a href="https://github.com/XiaochenLi-w/Federated-Tabular-Data-Synthesis-Framework">Code</a>
+    <a href="https://arxiv.org/abs/2106.12949">arXiv</a>
+    <a href="https://github.com/usnistgov/PrivacyEngCollabSpace/tree/master/tools/de-identification/Differential-Privacy-Synthetic-Data-Challenge-Algorithms/DPSyn">Code</a>
+  </div>
+</div>
+<h2 id="image">Images <span class="count">(5)</span></h2>
+<div class="card">
+  <h3>DP-SAPF: Saliency-Aware Parameter Fine-tuning of Public Models for Differentially Private Image Synthesis</h3>
+  <div class="meta"><span class="venue">USENIX Security 2026</span> · Chen Gong, Kecen Li, Zinan Lin, Tianhao Wang</div>
+  <p>Uses noisy gradients on the sensitive images to pick which parameters of a public model to fine-tune with LoRA under DP, instead of covering every attention layer.</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2605.30312">arXiv</a>
+    <a href="https://github.com/2019ChenGong/DP-SAPF">Code</a>
+  </div>
+</div>
+<div class="card">
+  <h3>From Easy to Hard++: Promoting Differentially Private Image Synthesis Through Spatial-Frequency Curriculum</h3>
+  <div class="meta"><span class="venue">USENIX Security 2026</span> · Chen Gong, Kecen Li, Zinan Lin, Tianhao Wang</div>
+  <p>Adds frequency features as a second training shortcut between central images and full images, for a finer curriculum during DP training.</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2601.06368">arXiv</a>
+    <a href="https://github.com/2019ChenGong/Feta-Pro">Code</a>
+  </div>
+</div>
+<div class="card">
+  <h3>DPImageBench: A Unified Benchmark for Differentially Private Image Synthesis</h3>
+  <div class="meta"><span class="venue">ACM CCS 2025</span> · Chen Gong, Kecen Li, Zinan Lin, Tianhao Wang</div>
+  <p>Benchmarks eleven DP image synthesis methods on nine datasets with one interface, and fixes a common evaluation practice that violates DP.</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2503.14681">arXiv</a>
+    <a href="https://github.com/2019ChenGong/DPImageBench">Code</a>
+  </div>
+</div>
+<div class="card">
+  <h3>From Easy to Hard: Building a Shortcut for Differentially Private Image Synthesis</h3>
+  <div class="meta"><span class="venue">IEEE S&amp;P 2025</span> · Kecen Li, Chen Gong, Xiaochen Li, Yuzhong Zhao, Xinwen Hou, Tianhao Wang</div>
+  <p>Starts DP training of diffusion models on cheap &#x27;central images&#x27; (aggregates of random samples) before moving to the full images.</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2504.01395">arXiv</a>
+    <a href="https://github.com/2019ChenGong/DPImageBench">Code</a>
+  </div>
+</div>
+<div class="card">
+  <h3>PrivImage: Differentially Private Synthetic Image Generation using Diffusion Models with Semantic-Aware Pretraining</h3>
+  <div class="meta"><span class="venue">USENIX Security 2024</span> · Kecen Li, Chen Gong, Zhixiang Li, Yuzhong Zhao, Xinwen Hou, Tianhao Wang</div>
+  <p>Selects public pre-training data that matches the semantics of the sensitive images, then fine-tunes a small diffusion model with DP-SGD.</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2311.12850">arXiv</a>
+    <a href="https://github.com/SunnierLee/DP-ImaGen">Code</a>
+  </div>
+</div>
+<h2 id="text-code">Text and code <span class="count">(2)</span></h2>
+<div class="card">
+  <h3>PrivCode: When Code Generation Meets Differential Privacy</h3>
+  <div class="meta"><span class="venue">NDSS 2026</span> · Zheng Liu, Chen Gong, Terry Yue Zhuo, Kecen Li, Weichen Yu, Matt Fredrikson, Tianhao Wang</div>
+  <p>Generates DP synthetic code with a syntax-aware model trained by DP-SGD, then fine-tunes a larger LLM on that synthetic code to recover utility.</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2512.05459">arXiv</a>
+    <a href="https://github.com/Liuzzyg/PrivCode">Code</a>
+  </div>
+</div>
+<div class="card">
+  <h3>Data-adaptive Differentially Private Prompt Synthesis for In-Context Learning</h3>
+  <div class="meta"><span class="venue">ICLR 2025</span> · Fengyu Gao, Ruida Zhou, Tianhao Wang, Cong Shen, Jing Yang</div>
+  <p>AdaDPSyn generates synthetic in-context examples from private data and adapts the noise level to the data, keeping ICL accuracy high.</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2410.12085">arXiv</a>
+    <a href="https://github.com/gfengyu/AdaDPSyn">Code</a>
+  </div>
+</div>
+<h2 id="sequences">Trajectories, time series, and traces <span class="count">(4)</span></h2>
+<div class="card">
+  <h3>PrivORL: Differentially Private Synthetic Dataset for Offline Reinforcement Learning</h3>
+  <div class="meta"><span class="venue">NDSS 2026</span> · Chen Gong, Zheng Liu, Kecen Li, Tianhao Wang</div>
+  <p>Synthesizes offline RL transitions and trajectories with diffusion models pre-trained on public data and fine-tuned with DP-SGD.</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2512.07342">arXiv</a>
+    <a href="https://github.com/2019ChenGong/PrivORL">Code</a>
+  </div>
+</div>
+<div class="card">
+  <h3>NetDPSyn: Synthesizing Network Traces under Differential Privacy</h3>
+  <div class="meta"><span class="venue">IMC 2024</span> · Danyu Sun, Joann Qiongna Chen, Chen Gong, Tianhao Wang, Zhou Li</div>
+  <p>Synthesizes network flow and packet traces with DP built into the synthesis itself, rather than added to generative-model training.</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2409.05249">arXiv</a>
+    <a href="https://github.com/privacy-enhancing-technologies/NetDPSyn">Code</a>
+  </div>
+</div>
+<div class="card">
+  <h3>GlucoSynth: Generating Differentially-Private Synthetic Glucose Traces</h3>
+  <div class="meta"><span class="venue">NeurIPS 2023</span> · Josephine Lamp, Mark Derdzinski, Christopher Hannemann, Joost van der Linden, Lu Feng, Tianhao Wang, David Evans</div>
+  <p>A DP GAN for glucose time series that preserves relationships among glucose events (motifs) as well as temporal dynamics.</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2303.01621">arXiv</a>
+  </div>
+</div>
+<div class="card">
+  <h3>PrivTrace: Differentially Private Trajectory Synthesis by Adaptive Markov Model</h3>
+  <div class="meta"><span class="venue">USENIX Security 2023</span> · Haiming Wang, Zhikun Zhang, Tianhao Wang, Shibo He, Michael Backes, Jiming Chen, Yang Zhang</div>
+  <p>Synthesizes location trajectories by choosing between first- and second-order Markov models adaptively under DP.</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2210.00581">arXiv</a>
+    <a href="https://github.com/DpTrace/PrivTrace">Code</a>
   </div>
 </div>
 
-<div class="card">
-  <h3>Distributed Synthesis of Differentially Private Tabular Datasets</h3>
-  <div class="meta"><span class="venue">USENIX Security 2026</span> · Yucheng Fu, Tianyao Gu, Elaine Shi, Tianhao Wang</div>
-  <p>A distributed version of AIM built on secure multi-party computation, for tables whose
-  attributes are held by different parties.</p>
-  <div class="links">
-    <a href="https://www.usenix.org/conference/usenixsecurity26/presentation/fu">Paper</a>
-    <a href="https://doi.org/10.5281/zenodo.18218427">Artifact</a>
-  </div>
-</div>
-
-<footer>University of Virginia · Department of Computer Science</footer>
+<footer>UVA DP Lab · Department of Computer Science, University of Virginia</footer>
 </main>
 </body>
 </html>
