@@ -56,38 +56,6 @@
           ]
         },
         {
-          "title": "HeteroFedSyn: Differentially Private Tabular Data Synthesis for Heterogeneous Federated Settings",
-          "venue": "SIGMOD 2026",
-          "authors": "Xiaochen Li, Xizixiang Wei, Fengyu Gao, Tianhao Wang, Cong Shen, Jing Yang",
-          "summary": "Marginal-based synthesis when rows are split across clients with different data distributions (horizontal federated setting).",
-          "links": [
-            [
-              "arXiv",
-              "https://arxiv.org/abs/2603.08832"
-            ],
-            [
-              "Code",
-              "https://github.com/XiaochenLi-w/Federated-Tabular-Data-Synthesis-Framework"
-            ]
-          ]
-        },
-        {
-          "title": "Distributed Synthesis of Differentially Private Tabular Datasets",
-          "venue": "USENIX Security 2026",
-          "authors": "Yucheng Fu, Tianyao Gu, Elaine Shi, Tianhao Wang",
-          "summary": "A distributed version of AIM built on secure multi-party computation, for tables whose attributes are held by different parties.",
-          "links": [
-            [
-              "Paper",
-              "https://www.usenix.org/conference/usenixsecurity26/presentation/fu"
-            ],
-            [
-              "Artifact",
-              "https://doi.org/10.5281/zenodo.18218427"
-            ]
-          ]
-        },
-        {
           "title": "PrivSyn: Differentially Private Data Synthesis",
           "venue": "USENIX Security 2021",
           "authors": "Zhikun Zhang, Tianhao Wang, Ninghui Li, Jean Honorio, Michael Backes, Shibo He, Jiming Chen, Yang Zhang",
@@ -120,6 +88,77 @@
             [
               "Code",
               "https://github.com/usnistgov/PrivacyEngCollabSpace/tree/master/tools/de-identification/Differential-Privacy-Synthetic-Data-Challenge-Algorithms/DPSyn"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distributed",
+      "title": "Distributed and MPC",
+      "intro": "Synthesis when data is split across parties, and the MPC noise-sampling protocols it builds on.",
+      "papers": [
+        {
+          "title": "Distributed Synthesis of Differentially Private Tabular Datasets",
+          "venue": "USENIX Security 2026",
+          "authors": "Yucheng Fu, Tianyao Gu, Elaine Shi, Tianhao Wang",
+          "summary": "A distributed version of AIM built on secure multi-party computation, for tables whose attributes are held by different parties.",
+          "links": [
+            [
+              "Paper",
+              "https://www.usenix.org/conference/usenixsecurity26/presentation/fu"
+            ],
+            [
+              "Artifact",
+              "https://doi.org/10.5281/zenodo.18218427"
+            ]
+          ]
+        },
+        {
+          "title": "HeteroFedSyn: Differentially Private Tabular Data Synthesis for Heterogeneous Federated Settings",
+          "venue": "SIGMOD 2026",
+          "authors": "Xiaochen Li, Xizixiang Wei, Fengyu Gao, Tianhao Wang, Cong Shen, Jing Yang",
+          "summary": "Marginal-based synthesis when rows are split across clients with different data distributions (horizontal federated setting).",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2603.08832"
+            ],
+            [
+              "Code",
+              "https://github.com/XiaochenLi-w/Federated-Tabular-Data-Synthesis-Framework"
+            ]
+          ]
+        },
+        {
+          "title": "Benchmarking Secure Sampling Protocols for Differential Privacy",
+          "venue": "ACM CCS 2024",
+          "authors": "Yucheng Fu, Tianhao Wang",
+          "summary": "Compares protocols for sampling DP noise inside MPC under one setting and makes distributed noise generation robust to Byzantine parties. Noise sampling is the main cost of running DP mechanisms in MPC.",
+          "links": [
+            [
+              "arXiv",
+              "https://arxiv.org/abs/2409.10667"
+            ],
+            [
+              "DOI",
+              "https://doi.org/10.1145/3658644.3690257"
+            ],
+            [
+              "Code",
+              "https://github.com/yuchengxj/Secure-sampling-benchmark"
+            ]
+          ]
+        },
+        {
+          "title": "Securely Sampling Discrete Gaussian Noise for Multi-Party Differential Privacy",
+          "venue": "ACM CCS 2023",
+          "authors": "Chengkun Wei, Ruijing Yu, Yuan Fan, Wenzhi Chen, Tianhao Wang",
+          "summary": "The first MPC protocol for sampling discrete Gaussian noise, compatible with maliciously secure MPC.",
+          "links": [
+            [
+              "Paper",
+              "https://doi.org/10.1145/3576915.3616641"
             ]
           ]
         }

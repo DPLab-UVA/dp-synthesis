@@ -1,8 +1,8 @@
 # Differentially Private Data Synthesis
 
-Project page for research on differentially private data synthesis (tables, images, text, code, trajectories, time series, network traces) from the UVA DP Lab and collaborators: papers, code, and talk slides.
+Project page for research on differentially private data synthesis (tables, distributed and MPC settings, images, text, code, trajectories, time series, network traces) from the UVA DP Lab and collaborators: papers, code, and talk slides.
 
-Site: https://dplab-uva.github.io/dp-tabular-synthesis/
+Site: https://dplab-uva.github.io/dp-synthesis/
 
 Several of the tabular methods are being contributed to [DPSynth](https://github.com/google-parfait/dpsynth).
 

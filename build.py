@@ -94,6 +94,8 @@ def main():
     body.append(
         f'<h2 id="{s["id"]}">{e(s["title"])} <span class="count">({len(s["papers"])})</span></h2>'
     )
+    if s.get("intro"):
+      body.append(f'<p class="lead">{e(s["intro"])}</p>')
     body += map(paper_card, s["papers"])
   out = f"""<!doctype html>
 <html lang="en">
