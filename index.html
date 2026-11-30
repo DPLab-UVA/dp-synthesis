@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DP Tabular Synthesis</title>
+<meta name="description" content="Research on differentially private tabular data synthesis: papers, code, and talks, with links to the DPSynth library.">
+<style>
+:root {
+  --bg: #fbfbf9; --fg: #1d2433; --muted: #5b6475; --line: #e3e5ea;
+  --card: #ffffff; --accent: #c35a1a; --link: #1f4e8c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --fg: #e6e8ec; --muted: #9aa3b2; --line: #2a2f39;
+    --card: #1b1f27; --accent: #f08a4b; --link: #8bb4f0;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --fg: #e6e8ec; --muted: #9aa3b2; --line: #2a2f39;
+  --card: #1b1f27; --accent: #f08a4b; --link: #8bb4f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 860px; margin: 0 auto; padding: 48px 16px 64px; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: 1.2rem; margin: 48px 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+p { margin: 0 0 12px; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.lead { color: var(--muted); font-size: 1.05rem; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 16px 20px; margin-bottom: 14px;
+}
+.card h3 { font-size: 1.02rem; margin: 0 0 4px; line-height: 1.35; }
+.meta { color: var(--muted); font-size: .92rem; margin-bottom: 8px; }
+.venue { color: var(--accent); font-weight: 600; }
+.links { font-size: .92rem; display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; }
+.talk { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.talk .body { flex: 1 1 320px; }
+.btn {
+  display: inline-block; padding: 6px 14px; border-radius: 6px;
+  border: 1px solid var(--accent); color: var(--accent); font-weight: 600; font-size: .92rem;
+}
+.btn:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+footer { margin-top: 56px; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Differentially Private Tabular Data Synthesis</h1>
+<p class="lead">Papers, code, and talks on generating synthetic tables with differential privacy,
+from Tianhao Wang's group at the University of Virginia and collaborators.</p>
+<p>Several of these methods are being contributed to
+<a href="https://github.com/google-parfait/dpsynth">DPSynth</a>, an open-source library for
+DP synthetic data. Its documentation lists this work on the
+<a href="https://dpsynth.readthedocs.io/en/latest/research.html">Research and Talks</a> page.</p>
+
+<h2>Talks</h2>
+<div class="card talk">
+  <div class="body">
+    <h3>Beyond One-Size-Fits-All: Neural Networks for DP Tabular Data Synthesis</h3>
+    <div class="meta"><span class="venue">ACM CCS 2026</span> · The Hague · Tianhao Wang</div>
+  </div>
+  <div class="links">
+    <a class="btn" href="talks/ccs26-margnet/">View slides</a>
+    <a class="btn" href="talks/ccs26-margnet/slides.pdf">PDF</a>
+  </div>
+</div>
+
+<h2>Papers</h2>
+
+<div class="card">
+  <h3>Beyond One-Size-Fits-All: Neural Networks for Differentially Private Tabular Data Synthesis</h3>
+  <div class="meta"><span class="venue">ACM CCS 2026</span> · Kai Chen, Chen Gong, Tianhao Wang</div>
+  <p>MargNet keeps the select-measure loop over noisy marginals used by AIM and replaces the
+  graphical model with a neural generator trained to match the selected marginals. It helps most
+  on densely correlated tables.</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2511.13893">arXiv</a>
+    <a href="https://doi.org/10.1145/3830454.3846700">DOI</a>
+    <a href="https://github.com/KaiChen9909/margnet">Code</a>
+    <a href="talks/ccs26-margnet/">Slides</a>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Benchmarking Differentially Private Tabular Data Synthesis [Experiments &amp; Analysis]</h3>
+  <div class="meta"><span class="venue">SIGMOD 2026</span> · Kai Chen, Xiaochen Li, Chen Gong, Ryan McKenna, Tianhao Wang</div>
+  <p>A unified framework that splits synthesis into preprocessing, marginal selection, and
+  synthesis modules and compares each one separately. Preprocessing, in particular how numerical
+  attributes are discretized, changes results a lot.</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2504.14061">arXiv</a>
+    <a href="https://github.com/KaiChen9909/tab_bench">Code</a>
+  </div>
+</div>
+
+<div class="card">
+  <h3>PrivSyn: Differentially Private Data Synthesis</h3>
+  <div class="meta"><span class="venue">USENIX Security 2021</span> · Zhikun Zhang, Tianhao Wang, Ninghui Li, Jean Honorio, Michael Backes, Shibo He, Jiming Chen, Yang Zhang</div>
+  <p>Selects low-order marginals with a dependency score and synthesizes records that match them.
+  A simple and strong marginal-based baseline.</p>
+  <div class="links">
+    <a href="https://www.usenix.org/conference/usenixsecurity21/presentation/zhang-zhikun">Paper</a>
+    <a href="https://arxiv.org/abs/2012.15128">arXiv</a>
+    <a href="https://github.com/KaiChen9909/tab_bench/tree/master/method/privsyn">Code</a>
+  </div>
+</div>
+
+<div class="card">
+  <h3>HeteroFedSyn: Differentially Private Tabular Data Synthesis for Heterogeneous Federated Settings</h3>
+  <div class="meta"><span class="venue">SIGMOD 2026</span> · Xiaochen Li, Xizixiang Wei, Fengyu Gao, Tianhao Wang, Cong Shen, Jing Yang</div>
+  <p>Marginal-based synthesis when rows are split across clients with different data
+  distributions (horizontal federated setting).</p>
+  <div class="links">
+    <a href="https://arxiv.org/abs/2603.08832">arXiv</a>
+    <a href="https://github.com/XiaochenLi-w/Federated-Tabular-Data-Synthesis-Framework">Code</a>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Distributed Synthesis of Differentially Private Tabular Datasets</h3>
+  <div class="meta"><span class="venue">USENIX Security 2026</span> · Yucheng Fu, Tianyao Gu, Elaine Shi, Tianhao Wang</div>
+  <p>A distributed version of AIM built on secure multi-party computation, for tables whose
+  attributes are held by different parties.</p>
+  <div class="links">
+    <a href="https://www.usenix.org/conference/usenixsecurity26/presentation/fu">Paper</a>
+    <a href="https://doi.org/10.5281/zenodo.18218427">Artifact</a>
+  </div>
+</div>
+
+<footer>University of Virginia · Department of Computer Science</footer>
+</main>
+</body>
+</html>

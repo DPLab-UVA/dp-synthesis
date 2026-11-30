@@ -1,0 +1,1 @@
+var e=``+new URL(`../img/margnet/hist/aim.png`,import.meta.url).href,t=``+new URL(`../img/margnet/hist/gem.png`,import.meta.url).href;export{e as n,t};

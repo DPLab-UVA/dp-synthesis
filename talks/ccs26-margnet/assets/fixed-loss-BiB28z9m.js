@@ -1,0 +1,1 @@
+var e=``+new URL(`../img/margnet/fixed-loss.png`,import.meta.url).href;export{e as t};

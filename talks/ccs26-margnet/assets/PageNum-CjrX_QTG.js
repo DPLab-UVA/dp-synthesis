@@ -1,0 +1,1 @@
+import{R as e,bt as t,gt as n,y as r}from"./modules/shiki-BeEIwicL.js";import"./slidev/client-fgp-JL6y.js";import{bt as i,nt as a}from"./index-CYt45_m6.js";var o={class:`pn`},s=i({__name:`PageNum`,setup(i){let{$page:s}=a();return(i,a)=>(e(),r(`div`,o,t(n(s)),1))}},[[`__scopeId`,`data-v-a1dd0bcd`]]);export{s as t};

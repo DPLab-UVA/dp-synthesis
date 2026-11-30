@@ -1,0 +1,1 @@
+var e=``+new URL(`../img/margnet/dense-fid.png`,import.meta.url).href;export{e as t};
